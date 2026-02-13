@@ -14,15 +14,14 @@ router.post("/summarize/:id", authenticate, async (req, res) => {
     if (!note || note.userId !== userId) {
       return res.status(403).json({ error: "Unauthorized or Note not found" });
     }
-
     const response = await chatCompletion({
       model: "meta-llama/llama-3.3-70b-instruct:free",
       messages: [
         { role: "user", content: `Summarize this note:\n\n${note.content}` },
       ],
     });
-
     const summary = response.choices[0].message.content;
+    console.log(summary);
     res.json({ summary });
   } catch (error) {
     console.error("Error summarizing note:", error);

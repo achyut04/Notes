@@ -11,6 +11,7 @@ router.post("/register", async (req, res) => {
   const {name, email, password } = req.body;
 
   try {
+    console.log("Registering user:", email);
     const hashed = await hashPassword(password);
     const user = await prisma.user.create({
       data: { name, email, password: hashed },
