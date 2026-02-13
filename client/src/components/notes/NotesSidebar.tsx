@@ -5,10 +5,12 @@ import {
   Search,
   ChevronLeft,
   ChevronRight,
+  Pin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Badge } from "@/components/ui/badge";
 import { Note } from "@/lib/api";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -21,6 +23,7 @@ interface NotesSidebarProps {
   onSearchChange: (term: string) => void;
   isCollapsed: boolean;
   onToggleCollapse: () => void;
+  onTogglePin: (id: string) => void;
 }
 
 export const NotesSidebar: React.FC<NotesSidebarProps> = ({
@@ -32,6 +35,7 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
   onSearchChange,
   isCollapsed,
   onToggleCollapse,
+  onTogglePin,
 }) => {
   const { logout, user } = useAuth();
 
@@ -40,7 +44,83 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
   const filteredNotes = notesArray.filter(
     (note) =>
       note.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      note.content.toLowerCase().includes(searchTerm.toLowerCase())
+      note.content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (note.tags &&
+        note.tags.some((tag) =>
+          tag.toLowerCase().includes(searchTerm.toLowerCase()),
+        )),
+  );
+
+  const pinnedNotes = filteredNotes.filter((n) => n.isPinned);
+  const unpinnedNotes = filteredNotes.filter((n) => !n.isPinned);
+
+  const renderNoteCard = (note: Note) => (
+    <div
+      key={note.id}
+      onClick={() => onNoteSelect(note)}
+      className={`${
+        isCollapsed ? "p-2" : "p-3"
+      } rounded-lg cursor-pointer transition-colors group/card ${
+        selectedNoteId === note.id
+          ? "bg-blue-100 border border-blue-200"
+          : "hover:bg-white hover:shadow-sm border border-transparent"
+      }`}
+      title={isCollapsed ? note.title : ""}
+    >
+      {isCollapsed ? (
+        <div className="flex items-center justify-center">
+          <FileText className="h-4 w-4 text-gray-600" />
+        </div>
+      ) : (
+        <>
+          <div className="flex items-start justify-between gap-1">
+            <h3 className="font-medium text-sm text-gray-900 mb-1 truncate flex-1">
+              {note.title || "Untitled Note"}
+            </h3>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onTogglePin(note.id);
+              }}
+              className={`flex-shrink-0 p-0.5 rounded transition-all ${
+                note.isPinned
+                  ? "text-blue-600 opacity-100"
+                  : "text-gray-400 opacity-0 group-hover/card:opacity-100 hover:text-blue-600"
+              }`}
+              title={note.isPinned ? "Unpin note" : "Pin note"}
+            >
+              <Pin
+                className={`h-3.5 w-3.5 ${note.isPinned ? "fill-current" : ""}`}
+              />
+            </button>
+          </div>
+          <p className="text-xs text-gray-600 line-clamp-2">
+            {note.content.slice(0, 100)}...
+          </p>
+          {note.tags && note.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1 mt-1.5">
+              {note.tags.slice(0, 3).map((tag, i) => (
+                <Badge
+                  key={i}
+                  variant="secondary"
+                  className="text-[10px] px-1.5 py-0 h-4 bg-blue-50 text-blue-600 border-blue-100"
+                >
+                  {tag}
+                </Badge>
+              ))}
+              {note.tags.length > 3 && (
+                <span className="text-[10px] text-gray-400">
+                  +{note.tags.length - 3}
+                </span>
+              )}
+            </div>
+          )}
+          <p className="text-xs text-gray-400 mt-1.5">
+            {new Date(note.updatedAt).toLocaleDateString()}
+          </p>
+        </>
+      )}
+    </div>
   );
 
   return (
@@ -119,38 +199,24 @@ export const NotesSidebar: React.FC<NotesSidebarProps> = ({
             </div>
           ) : (
             <div className="space-y-1">
-              {filteredNotes.map((note) => (
-                <div
-                  key={note.id}
-                  onClick={() => onNoteSelect(note)}
-                  className={`${
-                    isCollapsed ? "p-2" : "p-3"
-                  } rounded-lg cursor-pointer transition-colors ${
-                    selectedNoteId === note.id
-                      ? "bg-blue-100 border border-blue-200"
-                      : "hover:bg-white hover:shadow-sm border border-transparent"
-                  }`}
-                  title={isCollapsed ? note.title : ""}
-                >
-                  {isCollapsed ? (
-                    <div className="flex items-center justify-center">
-                      <FileText className="h-4 w-4 text-gray-600" />
-                    </div>
-                  ) : (
-                    <>
-                      <h3 className="font-medium text-sm text-gray-900 mb-1 truncate">
-                        {note.title || "Untitled Note"}
-                      </h3>
-                      <p className="text-xs text-gray-600 line-clamp-2">
-                        {note.content.slice(0, 100)}...
-                      </p>
-                      <p className="text-xs text-gray-400 mt-2">
-                        {new Date(note.updatedAt).toLocaleDateString()}
-                      </p>
-                    </>
-                  )}
+              {pinnedNotes.length > 0 && !isCollapsed && (
+                <div className="mb-1">
+                  <p className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold px-2 py-1 flex items-center gap-1">
+                    <Pin className="h-3 w-3" />
+                    Pinned
+                  </p>
+                  {pinnedNotes.map(renderNoteCard)}
                 </div>
-              ))}
+              )}
+
+              {pinnedNotes.length > 0 &&
+                unpinnedNotes.length > 0 &&
+                !isCollapsed && (
+                  <p className="text-[10px] uppercase tracking-wider text-gray-400 font-semibold px-2 py-1 mt-2">
+                    All Notes
+                  </p>
+                )}
+              {unpinnedNotes.map(renderNoteCard)}
             </div>
           )}
         </div>

@@ -10,7 +10,7 @@ const allowedOrigins = ["http://localhost:5173"];
 const PORT = process.env.PORT || 3000;
 const corsOptions = {
   allowedOrigins,
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 };

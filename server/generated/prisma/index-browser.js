@@ -133,9 +133,21 @@ exports.Prisma.NoteScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
+  tags: 'tags',
+  isPinned: 'isPinned',
   userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.NoteCheckpointScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  tags: 'tags',
+  label: 'label',
+  noteId: 'noteId',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.SortOrder = {
@@ -156,7 +168,8 @@ exports.Prisma.NullsOrder = {
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Note: 'Note'
+  Note: 'Note',
+  NoteCheckpoint: 'NoteCheckpoint'
 };
 
 /**

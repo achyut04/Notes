@@ -25,11 +25,25 @@ model User {
 }
 
 model Note {
-  id        String    @id @default(uuid())
+  id          String           @id @default(uuid())
+  title       String
+  content     String
+  tags        String[]         @default([])
+  isPinned    Boolean          @default(false)
+  userId      String
+  user        User             @relation(fields: [userId], references: [id])
+  checkpoints NoteCheckpoint[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime?        @updatedAt
+}
+
+model NoteCheckpoint {
+  id        String   @id @default(uuid())
   title     String
   content   String
-  userId    String
-  user      User      @relation(fields: [userId], references: [id])
-  createdAt DateTime  @default(now())
-  updatedAt DateTime? @updatedAt
+  tags      String[] @default([])
+  label     String   @default("")
+  noteId    String
+  note      Note     @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
 }

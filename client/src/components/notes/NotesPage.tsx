@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { NotesSidebar } from "./NotesSidebar";
 import { NoteEditor } from "./NoteEditor";
-import { notesAPI, Note } from "@/lib/api";
+import { notesAPI, Note, ChatMessage } from "@/lib/api";
 import { toast } from "sonner";
 
 export const NotesPage = () => {
@@ -12,9 +12,18 @@ export const NotesPage = () => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const queryClient = useQueryClient();
 
+  const chatHistoryRef = useRef<Map<string, ChatMessage[]>>(new Map());
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
+
   const { data: notes = [], isLoading } = useQuery({
     queryKey: ["notes"],
     queryFn: notesAPI.getAll,
+  });
+
+  const { data: checkpoints = [], refetch: refetchCheckpoints } = useQuery({
+    queryKey: ["checkpoints", selectedNote?.id],
+    queryFn: () => notesAPI.getCheckpoints(selectedNote!.id),
+    enabled: !!selectedNote && !selectedNote.id.startsWith("temp-"),
   });
 
   const createNoteMutation = useMutation({
@@ -72,8 +81,102 @@ export const NotesPage = () => {
     },
   });
 
+  const generateTagsMutation = useMutation({
+    mutationFn: (id: string) => notesAPI.generateTags(id),
+    onSuccess: (updatedNote) => {
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      setSelectedNote(updatedNote);
+      toast.success("Tags generated!");
+    },
+    onError: () => {
+      toast.error("Failed to generate tags. Please try again.");
+    },
+  });
+
+  const togglePinMutation = useMutation({
+    mutationFn: (id: string) => notesAPI.togglePin(id),
+    onSuccess: (updatedNote) => {
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      if (selectedNote?.id === updatedNote.id) {
+        setSelectedNote(updatedNote);
+      }
+      toast.success(updatedNote.isPinned ? "Note pinned!" : "Note unpinned!");
+    },
+    onError: () => {
+      toast.error("Failed to toggle pin.");
+    },
+  });
+
+  const chatMutation = useMutation({
+    mutationFn: ({
+      noteId,
+      message,
+      history,
+    }: {
+      noteId: string;
+      message: string;
+      history: ChatMessage[];
+    }) => notesAPI.chat(noteId, message, history),
+  });
+
+  const createCheckpointMutation = useMutation({
+    mutationFn: ({ id, label }: { id: string; label?: string }) =>
+      notesAPI.createCheckpoint(id, label),
+    onSuccess: () => {
+      refetchCheckpoints();
+      toast.success("Checkpoint created!");
+    },
+    onError: () => {
+      toast.error("Failed to create checkpoint.");
+    },
+  });
+
+  const restoreCheckpointMutation = useMutation({
+    mutationFn: ({
+      noteId,
+      checkpointId,
+    }: {
+      noteId: string;
+      checkpointId: string;
+    }) => notesAPI.restoreCheckpoint(noteId, checkpointId),
+    onSuccess: (restoredNote) => {
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      setSelectedNote(restoredNote);
+      toast.success("Checkpoint restored!");
+    },
+    onError: () => {
+      toast.error("Failed to restore checkpoint.");
+    },
+  });
+
+  const deleteCheckpointMutation = useMutation({
+    mutationFn: ({
+      noteId,
+      checkpointId,
+    }: {
+      noteId: string;
+      checkpointId: string;
+    }) => notesAPI.deleteCheckpoint(noteId, checkpointId),
+    onSuccess: () => {
+      refetchCheckpoints();
+      toast.success("Checkpoint deleted!");
+    },
+    onError: () => {
+      toast.error("Failed to delete checkpoint.");
+    },
+  });
+
   useEffect(() => {
     setSummary(null);
+  }, [selectedNote?.id]);
+
+  useEffect(() => {
+    if (selectedNote && !selectedNote.id.startsWith("temp-")) {
+      const saved = chatHistoryRef.current.get(selectedNote.id);
+      setChatMessages(saved || []);
+    } else {
+      setChatMessages([]);
+    }
   }, [selectedNote?.id]);
 
   const handleNewNote = () => {
@@ -82,6 +185,8 @@ export const NotesPage = () => {
       id: "temp-" + Date.now(),
       title: "New Note",
       content: "# Welcome to your new note\n\nStart writing here...",
+      tags: [],
+      isPinned: false,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       userId: "temp",
@@ -120,7 +225,6 @@ export const NotesPage = () => {
       toast.success("Note saved successfully!");
     } catch (error) {
       toast.error("Failed to save note. Please try again.");
-    } finally {
     }
   };
 
@@ -135,6 +239,83 @@ export const NotesPage = () => {
       return;
     }
     await summarizeMutation.mutateAsync(selectedNote.id);
+  };
+
+  const handleGenerateTags = async () => {
+    if (!selectedNote || selectedNote.id.startsWith("temp-")) {
+      toast.error("Please save the note before generating tags.");
+      return;
+    }
+    await generateTagsMutation.mutateAsync(selectedNote.id);
+  };
+
+  const handleTogglePin = async (id: string) => {
+    await togglePinMutation.mutateAsync(id);
+  };
+
+  const handleSendChatMessage = async (message: string) => {
+    if (!selectedNote || selectedNote.id.startsWith("temp-")) {
+      toast.error("Please save the note before chatting.");
+      return;
+    }
+
+    const userMsg: ChatMessage = { role: "user", content: message };
+    const updatedMessages = [...chatMessages, userMsg];
+    setChatMessages(updatedMessages);
+    chatHistoryRef.current.set(selectedNote.id, updatedMessages);
+
+    try {
+      const data = await chatMutation.mutateAsync({
+        noteId: selectedNote.id,
+        message,
+        history: chatMessages,
+      });
+      const assistantMsg: ChatMessage = {
+        role: "assistant",
+        content: data.reply,
+      };
+      const withReply = [...updatedMessages, assistantMsg];
+      setChatMessages(withReply);
+      chatHistoryRef.current.set(selectedNote.id, withReply);
+    } catch {
+      toast.error("Failed to get AI response.");
+      setChatMessages(chatMessages);
+      chatHistoryRef.current.set(selectedNote.id, chatMessages);
+    }
+  };
+
+  const handleClearChat = () => {
+    setChatMessages([]);
+    if (selectedNote) {
+      chatHistoryRef.current.delete(selectedNote.id);
+    }
+  };
+
+  const handleCreateCheckpoint = async (label?: string) => {
+    if (!selectedNote || selectedNote.id.startsWith("temp-")) {
+      toast.error("Please save the note before creating a checkpoint.");
+      return;
+    }
+    await createCheckpointMutation.mutateAsync({
+      id: selectedNote.id,
+      label,
+    });
+  };
+
+  const handleRestoreCheckpoint = async (checkpointId: string) => {
+    if (!selectedNote) return;
+    await restoreCheckpointMutation.mutateAsync({
+      noteId: selectedNote.id,
+      checkpointId,
+    });
+  };
+
+  const handleDeleteCheckpoint = async (checkpointId: string) => {
+    if (!selectedNote) return;
+    await deleteCheckpointMutation.mutateAsync({
+      noteId: selectedNote.id,
+      checkpointId,
+    });
   };
 
   const toggleSidebarCollapse = () => setSidebarCollapsed((prev) => !prev);
@@ -161,6 +342,7 @@ export const NotesPage = () => {
         onSearchChange={setSearchTerm}
         isCollapsed={sidebarCollapsed}
         onToggleCollapse={toggleSidebarCollapse}
+        onTogglePin={handleTogglePin}
       />
       <NoteEditor
         note={selectedNote}
@@ -170,6 +352,20 @@ export const NotesPage = () => {
         summary={summary}
         isSummaryLoading={summarizeMutation.isPending}
         isSaving={createNoteMutation.isPending || updateNoteMutation.isPending}
+        onGenerateTags={handleGenerateTags}
+        isGeneratingTags={generateTagsMutation.isPending}
+        checkpoints={checkpoints}
+        onCreateCheckpoint={handleCreateCheckpoint}
+        onRestoreCheckpoint={handleRestoreCheckpoint}
+        onDeleteCheckpoint={handleDeleteCheckpoint}
+        isCheckpointLoading={
+          createCheckpointMutation.isPending ||
+          restoreCheckpointMutation.isPending
+        }
+        chatMessages={chatMessages}
+        onSendChatMessage={handleSendChatMessage}
+        isChatLoading={chatMutation.isPending}
+        onClearChat={handleClearChat}
       />
     </div>
   );

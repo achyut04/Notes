@@ -255,7 +255,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       type === "ordered" ? "insertOrderedList" : "insertUnorderedList"
     );
 
-    // Apply proper styling to list items
     setTimeout(() => {
       if (editorRef.current) {
         const lists = editorRef.current.querySelectorAll(
@@ -278,7 +277,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   const formatBlock = (tag: string) => {
     executeCommand("formatBlock", `<${tag}>`);
 
-    // Apply appropriate styling based on heading
     setTimeout(() => {
       if (tag.startsWith("h") && editorRef.current) {
         const headings = editorRef.current.querySelectorAll(tag);
@@ -331,8 +329,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       ref={containerRef}
       className="flex flex-col h-full bg-white overflow-hidden"
     >
-      {/* Fixed Toolbar */}
-      <div
+    <div
         ref={toolbarRef}
         className="border-b border-gray-200 p-3 bg-gray-50 sticky top-0 z-10 w-full flex-shrink-0"
       >
@@ -662,7 +659,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         </div>
       </div>
 
-      {/* Editor Content */}
       <div className="flex-1 overflow-auto">
         <div
           ref={editorRef}

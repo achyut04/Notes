@@ -23,6 +23,11 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Note = $Result.DefaultSelection<Prisma.$NotePayload>
+/**
+ * Model NoteCheckpoint
+ * 
+ */
+export type NoteCheckpoint = $Result.DefaultSelection<Prisma.$NoteCheckpointPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -161,6 +166,16 @@ export class PrismaClient<
     * ```
     */
   get note(): Prisma.NoteDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.noteCheckpoint`: Exposes CRUD operations for the **NoteCheckpoint** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NoteCheckpoints
+    * const noteCheckpoints = await prisma.noteCheckpoint.findMany()
+    * ```
+    */
+  get noteCheckpoint(): Prisma.NoteCheckpointDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -603,7 +618,8 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Note: 'Note'
+    Note: 'Note',
+    NoteCheckpoint: 'NoteCheckpoint'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -622,7 +638,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "note"
+      modelProps: "user" | "note" | "noteCheckpoint"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -774,6 +790,80 @@ export namespace Prisma {
           }
         }
       }
+      NoteCheckpoint: {
+        payload: Prisma.$NoteCheckpointPayload<ExtArgs>
+        fields: Prisma.NoteCheckpointFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NoteCheckpointFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NoteCheckpointFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          findFirst: {
+            args: Prisma.NoteCheckpointFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NoteCheckpointFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          findMany: {
+            args: Prisma.NoteCheckpointFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>[]
+          }
+          create: {
+            args: Prisma.NoteCheckpointCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          createMany: {
+            args: Prisma.NoteCheckpointCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NoteCheckpointCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>[]
+          }
+          delete: {
+            args: Prisma.NoteCheckpointDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          update: {
+            args: Prisma.NoteCheckpointUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          deleteMany: {
+            args: Prisma.NoteCheckpointDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NoteCheckpointUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NoteCheckpointUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>[]
+          }
+          upsert: {
+            args: Prisma.NoteCheckpointUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NoteCheckpointPayload>
+          }
+          aggregate: {
+            args: Prisma.NoteCheckpointAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNoteCheckpoint>
+          }
+          groupBy: {
+            args: Prisma.NoteCheckpointGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NoteCheckpointGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NoteCheckpointCountArgs<ExtArgs>
+            result: $Utils.Optional<NoteCheckpointCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -872,6 +962,7 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     note?: NoteOmit
+    noteCheckpoint?: NoteCheckpointOmit
   }
 
   /* Types for Logging */
@@ -975,6 +1066,37 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountNotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NoteWhereInput
+  }
+
+
+  /**
+   * Count Type NoteCountOutputType
+   */
+
+  export type NoteCountOutputType = {
+    checkpoints: number
+  }
+
+  export type NoteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    checkpoints?: boolean | NoteCountOutputTypeCountCheckpointsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * NoteCountOutputType without action
+   */
+  export type NoteCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCountOutputType
+     */
+    select?: NoteCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * NoteCountOutputType without action
+   */
+  export type NoteCountOutputTypeCountCheckpointsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NoteCheckpointWhereInput
   }
 
 
@@ -2066,6 +2188,7 @@ export namespace Prisma {
     id: string | null
     title: string | null
     content: string | null
+    isPinned: boolean | null
     userId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2075,6 +2198,7 @@ export namespace Prisma {
     id: string | null
     title: string | null
     content: string | null
+    isPinned: boolean | null
     userId: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -2084,6 +2208,8 @@ export namespace Prisma {
     id: number
     title: number
     content: number
+    tags: number
+    isPinned: number
     userId: number
     createdAt: number
     updatedAt: number
@@ -2095,6 +2221,7 @@ export namespace Prisma {
     id?: true
     title?: true
     content?: true
+    isPinned?: true
     userId?: true
     createdAt?: true
     updatedAt?: true
@@ -2104,6 +2231,7 @@ export namespace Prisma {
     id?: true
     title?: true
     content?: true
+    isPinned?: true
     userId?: true
     createdAt?: true
     updatedAt?: true
@@ -2113,6 +2241,8 @@ export namespace Prisma {
     id?: true
     title?: true
     content?: true
+    tags?: true
+    isPinned?: true
     userId?: true
     createdAt?: true
     updatedAt?: true
@@ -2195,6 +2325,8 @@ export namespace Prisma {
     id: string
     title: string
     content: string
+    tags: string[]
+    isPinned: boolean
     userId: string
     createdAt: Date
     updatedAt: Date | null
@@ -2221,16 +2353,22 @@ export namespace Prisma {
     id?: boolean
     title?: boolean
     content?: boolean
+    tags?: boolean
+    isPinned?: boolean
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
+    checkpoints?: boolean | Note$checkpointsArgs<ExtArgs>
+    _count?: boolean | NoteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["note"]>
 
   export type NoteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     title?: boolean
     content?: boolean
+    tags?: boolean
+    isPinned?: boolean
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2241,6 +2379,8 @@ export namespace Prisma {
     id?: boolean
     title?: boolean
     content?: boolean
+    tags?: boolean
+    isPinned?: boolean
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -2251,14 +2391,18 @@ export namespace Prisma {
     id?: boolean
     title?: boolean
     content?: boolean
+    tags?: boolean
+    isPinned?: boolean
     userId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["note"]>
+  export type NoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "tags" | "isPinned" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["note"]>
   export type NoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
+    checkpoints?: boolean | Note$checkpointsArgs<ExtArgs>
+    _count?: boolean | NoteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type NoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -2271,11 +2415,14 @@ export namespace Prisma {
     name: "Note"
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
+      checkpoints: Prisma.$NoteCheckpointPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       title: string
       content: string
+      tags: string[]
+      isPinned: boolean
       userId: string
       createdAt: Date
       updatedAt: Date | null
@@ -2674,6 +2821,7 @@ export namespace Prisma {
   export interface Prisma__NoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    checkpoints<T extends Note$checkpointsArgs<ExtArgs> = {}>(args?: Subset<T, Note$checkpointsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2706,6 +2854,8 @@ export namespace Prisma {
     readonly id: FieldRef<"Note", 'String'>
     readonly title: FieldRef<"Note", 'String'>
     readonly content: FieldRef<"Note", 'String'>
+    readonly tags: FieldRef<"Note", 'String[]'>
+    readonly isPinned: FieldRef<"Note", 'Boolean'>
     readonly userId: FieldRef<"Note", 'String'>
     readonly createdAt: FieldRef<"Note", 'DateTime'>
     readonly updatedAt: FieldRef<"Note", 'DateTime'>
@@ -3105,6 +3255,30 @@ export namespace Prisma {
   }
 
   /**
+   * Note.checkpoints
+   */
+  export type Note$checkpointsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    where?: NoteCheckpointWhereInput
+    orderBy?: NoteCheckpointOrderByWithRelationInput | NoteCheckpointOrderByWithRelationInput[]
+    cursor?: NoteCheckpointWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NoteCheckpointScalarFieldEnum | NoteCheckpointScalarFieldEnum[]
+  }
+
+  /**
    * Note without action
    */
   export type NoteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3120,6 +3294,1086 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: NoteInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NoteCheckpoint
+   */
+
+  export type AggregateNoteCheckpoint = {
+    _count: NoteCheckpointCountAggregateOutputType | null
+    _min: NoteCheckpointMinAggregateOutputType | null
+    _max: NoteCheckpointMaxAggregateOutputType | null
+  }
+
+  export type NoteCheckpointMinAggregateOutputType = {
+    id: string | null
+    title: string | null
+    content: string | null
+    label: string | null
+    noteId: string | null
+    createdAt: Date | null
+  }
+
+  export type NoteCheckpointMaxAggregateOutputType = {
+    id: string | null
+    title: string | null
+    content: string | null
+    label: string | null
+    noteId: string | null
+    createdAt: Date | null
+  }
+
+  export type NoteCheckpointCountAggregateOutputType = {
+    id: number
+    title: number
+    content: number
+    tags: number
+    label: number
+    noteId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NoteCheckpointMinAggregateInputType = {
+    id?: true
+    title?: true
+    content?: true
+    label?: true
+    noteId?: true
+    createdAt?: true
+  }
+
+  export type NoteCheckpointMaxAggregateInputType = {
+    id?: true
+    title?: true
+    content?: true
+    label?: true
+    noteId?: true
+    createdAt?: true
+  }
+
+  export type NoteCheckpointCountAggregateInputType = {
+    id?: true
+    title?: true
+    content?: true
+    tags?: true
+    label?: true
+    noteId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NoteCheckpointAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NoteCheckpoint to aggregate.
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteCheckpoints to fetch.
+     */
+    orderBy?: NoteCheckpointOrderByWithRelationInput | NoteCheckpointOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NoteCheckpointWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteCheckpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteCheckpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NoteCheckpoints
+    **/
+    _count?: true | NoteCheckpointCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NoteCheckpointMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NoteCheckpointMaxAggregateInputType
+  }
+
+  export type GetNoteCheckpointAggregateType<T extends NoteCheckpointAggregateArgs> = {
+        [P in keyof T & keyof AggregateNoteCheckpoint]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNoteCheckpoint[P]>
+      : GetScalarType<T[P], AggregateNoteCheckpoint[P]>
+  }
+
+
+
+
+  export type NoteCheckpointGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NoteCheckpointWhereInput
+    orderBy?: NoteCheckpointOrderByWithAggregationInput | NoteCheckpointOrderByWithAggregationInput[]
+    by: NoteCheckpointScalarFieldEnum[] | NoteCheckpointScalarFieldEnum
+    having?: NoteCheckpointScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NoteCheckpointCountAggregateInputType | true
+    _min?: NoteCheckpointMinAggregateInputType
+    _max?: NoteCheckpointMaxAggregateInputType
+  }
+
+  export type NoteCheckpointGroupByOutputType = {
+    id: string
+    title: string
+    content: string
+    tags: string[]
+    label: string
+    noteId: string
+    createdAt: Date
+    _count: NoteCheckpointCountAggregateOutputType | null
+    _min: NoteCheckpointMinAggregateOutputType | null
+    _max: NoteCheckpointMaxAggregateOutputType | null
+  }
+
+  type GetNoteCheckpointGroupByPayload<T extends NoteCheckpointGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NoteCheckpointGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NoteCheckpointGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NoteCheckpointGroupByOutputType[P]>
+            : GetScalarType<T[P], NoteCheckpointGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NoteCheckpointSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    content?: boolean
+    tags?: boolean
+    label?: boolean
+    noteId?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["noteCheckpoint"]>
+
+  export type NoteCheckpointSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    content?: boolean
+    tags?: boolean
+    label?: boolean
+    noteId?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["noteCheckpoint"]>
+
+  export type NoteCheckpointSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    title?: boolean
+    content?: boolean
+    tags?: boolean
+    label?: boolean
+    noteId?: boolean
+    createdAt?: boolean
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["noteCheckpoint"]>
+
+  export type NoteCheckpointSelectScalar = {
+    id?: boolean
+    title?: boolean
+    content?: boolean
+    tags?: boolean
+    label?: boolean
+    noteId?: boolean
+    createdAt?: boolean
+  }
+
+  export type NoteCheckpointOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "tags" | "label" | "noteId" | "createdAt", ExtArgs["result"]["noteCheckpoint"]>
+  export type NoteCheckpointInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }
+  export type NoteCheckpointIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }
+  export type NoteCheckpointIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    note?: boolean | NoteDefaultArgs<ExtArgs>
+  }
+
+  export type $NoteCheckpointPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NoteCheckpoint"
+    objects: {
+      note: Prisma.$NotePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      title: string
+      content: string
+      tags: string[]
+      label: string
+      noteId: string
+      createdAt: Date
+    }, ExtArgs["result"]["noteCheckpoint"]>
+    composites: {}
+  }
+
+  type NoteCheckpointGetPayload<S extends boolean | null | undefined | NoteCheckpointDefaultArgs> = $Result.GetResult<Prisma.$NoteCheckpointPayload, S>
+
+  type NoteCheckpointCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NoteCheckpointFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NoteCheckpointCountAggregateInputType | true
+    }
+
+  export interface NoteCheckpointDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NoteCheckpoint'], meta: { name: 'NoteCheckpoint' } }
+    /**
+     * Find zero or one NoteCheckpoint that matches the filter.
+     * @param {NoteCheckpointFindUniqueArgs} args - Arguments to find a NoteCheckpoint
+     * @example
+     * // Get one NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NoteCheckpointFindUniqueArgs>(args: SelectSubset<T, NoteCheckpointFindUniqueArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NoteCheckpoint that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NoteCheckpointFindUniqueOrThrowArgs} args - Arguments to find a NoteCheckpoint
+     * @example
+     * // Get one NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NoteCheckpointFindUniqueOrThrowArgs>(args: SelectSubset<T, NoteCheckpointFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NoteCheckpoint that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointFindFirstArgs} args - Arguments to find a NoteCheckpoint
+     * @example
+     * // Get one NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NoteCheckpointFindFirstArgs>(args?: SelectSubset<T, NoteCheckpointFindFirstArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NoteCheckpoint that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointFindFirstOrThrowArgs} args - Arguments to find a NoteCheckpoint
+     * @example
+     * // Get one NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NoteCheckpointFindFirstOrThrowArgs>(args?: SelectSubset<T, NoteCheckpointFindFirstOrThrowArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NoteCheckpoints that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NoteCheckpoints
+     * const noteCheckpoints = await prisma.noteCheckpoint.findMany()
+     * 
+     * // Get first 10 NoteCheckpoints
+     * const noteCheckpoints = await prisma.noteCheckpoint.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const noteCheckpointWithIdOnly = await prisma.noteCheckpoint.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NoteCheckpointFindManyArgs>(args?: SelectSubset<T, NoteCheckpointFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NoteCheckpoint.
+     * @param {NoteCheckpointCreateArgs} args - Arguments to create a NoteCheckpoint.
+     * @example
+     * // Create one NoteCheckpoint
+     * const NoteCheckpoint = await prisma.noteCheckpoint.create({
+     *   data: {
+     *     // ... data to create a NoteCheckpoint
+     *   }
+     * })
+     * 
+     */
+    create<T extends NoteCheckpointCreateArgs>(args: SelectSubset<T, NoteCheckpointCreateArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NoteCheckpoints.
+     * @param {NoteCheckpointCreateManyArgs} args - Arguments to create many NoteCheckpoints.
+     * @example
+     * // Create many NoteCheckpoints
+     * const noteCheckpoint = await prisma.noteCheckpoint.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NoteCheckpointCreateManyArgs>(args?: SelectSubset<T, NoteCheckpointCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NoteCheckpoints and returns the data saved in the database.
+     * @param {NoteCheckpointCreateManyAndReturnArgs} args - Arguments to create many NoteCheckpoints.
+     * @example
+     * // Create many NoteCheckpoints
+     * const noteCheckpoint = await prisma.noteCheckpoint.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NoteCheckpoints and only return the `id`
+     * const noteCheckpointWithIdOnly = await prisma.noteCheckpoint.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NoteCheckpointCreateManyAndReturnArgs>(args?: SelectSubset<T, NoteCheckpointCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NoteCheckpoint.
+     * @param {NoteCheckpointDeleteArgs} args - Arguments to delete one NoteCheckpoint.
+     * @example
+     * // Delete one NoteCheckpoint
+     * const NoteCheckpoint = await prisma.noteCheckpoint.delete({
+     *   where: {
+     *     // ... filter to delete one NoteCheckpoint
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NoteCheckpointDeleteArgs>(args: SelectSubset<T, NoteCheckpointDeleteArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NoteCheckpoint.
+     * @param {NoteCheckpointUpdateArgs} args - Arguments to update one NoteCheckpoint.
+     * @example
+     * // Update one NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NoteCheckpointUpdateArgs>(args: SelectSubset<T, NoteCheckpointUpdateArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NoteCheckpoints.
+     * @param {NoteCheckpointDeleteManyArgs} args - Arguments to filter NoteCheckpoints to delete.
+     * @example
+     * // Delete a few NoteCheckpoints
+     * const { count } = await prisma.noteCheckpoint.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NoteCheckpointDeleteManyArgs>(args?: SelectSubset<T, NoteCheckpointDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NoteCheckpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NoteCheckpoints
+     * const noteCheckpoint = await prisma.noteCheckpoint.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NoteCheckpointUpdateManyArgs>(args: SelectSubset<T, NoteCheckpointUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NoteCheckpoints and returns the data updated in the database.
+     * @param {NoteCheckpointUpdateManyAndReturnArgs} args - Arguments to update many NoteCheckpoints.
+     * @example
+     * // Update many NoteCheckpoints
+     * const noteCheckpoint = await prisma.noteCheckpoint.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NoteCheckpoints and only return the `id`
+     * const noteCheckpointWithIdOnly = await prisma.noteCheckpoint.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NoteCheckpointUpdateManyAndReturnArgs>(args: SelectSubset<T, NoteCheckpointUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NoteCheckpoint.
+     * @param {NoteCheckpointUpsertArgs} args - Arguments to update or create a NoteCheckpoint.
+     * @example
+     * // Update or create a NoteCheckpoint
+     * const noteCheckpoint = await prisma.noteCheckpoint.upsert({
+     *   create: {
+     *     // ... data to create a NoteCheckpoint
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NoteCheckpoint we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NoteCheckpointUpsertArgs>(args: SelectSubset<T, NoteCheckpointUpsertArgs<ExtArgs>>): Prisma__NoteCheckpointClient<$Result.GetResult<Prisma.$NoteCheckpointPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NoteCheckpoints.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointCountArgs} args - Arguments to filter NoteCheckpoints to count.
+     * @example
+     * // Count the number of NoteCheckpoints
+     * const count = await prisma.noteCheckpoint.count({
+     *   where: {
+     *     // ... the filter for the NoteCheckpoints we want to count
+     *   }
+     * })
+    **/
+    count<T extends NoteCheckpointCountArgs>(
+      args?: Subset<T, NoteCheckpointCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NoteCheckpointCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NoteCheckpoint.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NoteCheckpointAggregateArgs>(args: Subset<T, NoteCheckpointAggregateArgs>): Prisma.PrismaPromise<GetNoteCheckpointAggregateType<T>>
+
+    /**
+     * Group by NoteCheckpoint.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NoteCheckpointGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NoteCheckpointGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NoteCheckpointGroupByArgs['orderBy'] }
+        : { orderBy?: NoteCheckpointGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NoteCheckpointGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNoteCheckpointGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NoteCheckpoint model
+   */
+  readonly fields: NoteCheckpointFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NoteCheckpoint.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NoteCheckpointClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    note<T extends NoteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NoteDefaultArgs<ExtArgs>>): Prisma__NoteClient<$Result.GetResult<Prisma.$NotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NoteCheckpoint model
+   */
+  interface NoteCheckpointFieldRefs {
+    readonly id: FieldRef<"NoteCheckpoint", 'String'>
+    readonly title: FieldRef<"NoteCheckpoint", 'String'>
+    readonly content: FieldRef<"NoteCheckpoint", 'String'>
+    readonly tags: FieldRef<"NoteCheckpoint", 'String[]'>
+    readonly label: FieldRef<"NoteCheckpoint", 'String'>
+    readonly noteId: FieldRef<"NoteCheckpoint", 'String'>
+    readonly createdAt: FieldRef<"NoteCheckpoint", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NoteCheckpoint findUnique
+   */
+  export type NoteCheckpointFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteCheckpoint to fetch.
+     */
+    where: NoteCheckpointWhereUniqueInput
+  }
+
+  /**
+   * NoteCheckpoint findUniqueOrThrow
+   */
+  export type NoteCheckpointFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteCheckpoint to fetch.
+     */
+    where: NoteCheckpointWhereUniqueInput
+  }
+
+  /**
+   * NoteCheckpoint findFirst
+   */
+  export type NoteCheckpointFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteCheckpoint to fetch.
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteCheckpoints to fetch.
+     */
+    orderBy?: NoteCheckpointOrderByWithRelationInput | NoteCheckpointOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NoteCheckpoints.
+     */
+    cursor?: NoteCheckpointWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteCheckpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteCheckpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NoteCheckpoints.
+     */
+    distinct?: NoteCheckpointScalarFieldEnum | NoteCheckpointScalarFieldEnum[]
+  }
+
+  /**
+   * NoteCheckpoint findFirstOrThrow
+   */
+  export type NoteCheckpointFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteCheckpoint to fetch.
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteCheckpoints to fetch.
+     */
+    orderBy?: NoteCheckpointOrderByWithRelationInput | NoteCheckpointOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NoteCheckpoints.
+     */
+    cursor?: NoteCheckpointWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteCheckpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteCheckpoints.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NoteCheckpoints.
+     */
+    distinct?: NoteCheckpointScalarFieldEnum | NoteCheckpointScalarFieldEnum[]
+  }
+
+  /**
+   * NoteCheckpoint findMany
+   */
+  export type NoteCheckpointFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter, which NoteCheckpoints to fetch.
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NoteCheckpoints to fetch.
+     */
+    orderBy?: NoteCheckpointOrderByWithRelationInput | NoteCheckpointOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NoteCheckpoints.
+     */
+    cursor?: NoteCheckpointWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NoteCheckpoints from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NoteCheckpoints.
+     */
+    skip?: number
+    distinct?: NoteCheckpointScalarFieldEnum | NoteCheckpointScalarFieldEnum[]
+  }
+
+  /**
+   * NoteCheckpoint create
+   */
+  export type NoteCheckpointCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NoteCheckpoint.
+     */
+    data: XOR<NoteCheckpointCreateInput, NoteCheckpointUncheckedCreateInput>
+  }
+
+  /**
+   * NoteCheckpoint createMany
+   */
+  export type NoteCheckpointCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NoteCheckpoints.
+     */
+    data: NoteCheckpointCreateManyInput | NoteCheckpointCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NoteCheckpoint createManyAndReturn
+   */
+  export type NoteCheckpointCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * The data used to create many NoteCheckpoints.
+     */
+    data: NoteCheckpointCreateManyInput | NoteCheckpointCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NoteCheckpoint update
+   */
+  export type NoteCheckpointUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NoteCheckpoint.
+     */
+    data: XOR<NoteCheckpointUpdateInput, NoteCheckpointUncheckedUpdateInput>
+    /**
+     * Choose, which NoteCheckpoint to update.
+     */
+    where: NoteCheckpointWhereUniqueInput
+  }
+
+  /**
+   * NoteCheckpoint updateMany
+   */
+  export type NoteCheckpointUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NoteCheckpoints.
+     */
+    data: XOR<NoteCheckpointUpdateManyMutationInput, NoteCheckpointUncheckedUpdateManyInput>
+    /**
+     * Filter which NoteCheckpoints to update
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * Limit how many NoteCheckpoints to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NoteCheckpoint updateManyAndReturn
+   */
+  export type NoteCheckpointUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * The data used to update NoteCheckpoints.
+     */
+    data: XOR<NoteCheckpointUpdateManyMutationInput, NoteCheckpointUncheckedUpdateManyInput>
+    /**
+     * Filter which NoteCheckpoints to update
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * Limit how many NoteCheckpoints to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NoteCheckpoint upsert
+   */
+  export type NoteCheckpointUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NoteCheckpoint to update in case it exists.
+     */
+    where: NoteCheckpointWhereUniqueInput
+    /**
+     * In case the NoteCheckpoint found by the `where` argument doesn't exist, create a new NoteCheckpoint with this data.
+     */
+    create: XOR<NoteCheckpointCreateInput, NoteCheckpointUncheckedCreateInput>
+    /**
+     * In case the NoteCheckpoint was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NoteCheckpointUpdateInput, NoteCheckpointUncheckedUpdateInput>
+  }
+
+  /**
+   * NoteCheckpoint delete
+   */
+  export type NoteCheckpointDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
+    /**
+     * Filter which NoteCheckpoint to delete.
+     */
+    where: NoteCheckpointWhereUniqueInput
+  }
+
+  /**
+   * NoteCheckpoint deleteMany
+   */
+  export type NoteCheckpointDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NoteCheckpoints to delete
+     */
+    where?: NoteCheckpointWhereInput
+    /**
+     * Limit how many NoteCheckpoints to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NoteCheckpoint without action
+   */
+  export type NoteCheckpointDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NoteCheckpoint
+     */
+    select?: NoteCheckpointSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NoteCheckpoint
+     */
+    omit?: NoteCheckpointOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NoteCheckpointInclude<ExtArgs> | null
   }
 
 
@@ -3152,12 +4406,27 @@ export namespace Prisma {
     id: 'id',
     title: 'title',
     content: 'content',
+    tags: 'tags',
+    isPinned: 'isPinned',
     userId: 'userId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type NoteScalarFieldEnum = (typeof NoteScalarFieldEnum)[keyof typeof NoteScalarFieldEnum]
+
+
+  export const NoteCheckpointScalarFieldEnum: {
+    id: 'id',
+    title: 'title',
+    content: 'content',
+    tags: 'tags',
+    label: 'label',
+    noteId: 'noteId',
+    createdAt: 'createdAt'
+  };
+
+  export type NoteCheckpointScalarFieldEnum = (typeof NoteCheckpointScalarFieldEnum)[keyof typeof NoteCheckpointScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3214,6 +4483,13 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -3296,20 +4572,26 @@ export namespace Prisma {
     id?: StringFilter<"Note"> | string
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
+    tags?: StringNullableListFilter<"Note">
+    isPinned?: BoolFilter<"Note"> | boolean
     userId?: StringFilter<"Note"> | string
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeNullableFilter<"Note"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    checkpoints?: NoteCheckpointListRelationFilter
   }
 
   export type NoteOrderByWithRelationInput = {
     id?: SortOrder
     title?: SortOrder
     content?: SortOrder
+    tags?: SortOrder
+    isPinned?: SortOrder
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrderInput | SortOrder
     user?: UserOrderByWithRelationInput
+    checkpoints?: NoteCheckpointOrderByRelationAggregateInput
   }
 
   export type NoteWhereUniqueInput = Prisma.AtLeast<{
@@ -3319,16 +4601,21 @@ export namespace Prisma {
     NOT?: NoteWhereInput | NoteWhereInput[]
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
+    tags?: StringNullableListFilter<"Note">
+    isPinned?: BoolFilter<"Note"> | boolean
     userId?: StringFilter<"Note"> | string
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeNullableFilter<"Note"> | Date | string | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    checkpoints?: NoteCheckpointListRelationFilter
   }, "id">
 
   export type NoteOrderByWithAggregationInput = {
     id?: SortOrder
     title?: SortOrder
     content?: SortOrder
+    tags?: SortOrder
+    isPinned?: SortOrder
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrderInput | SortOrder
@@ -3344,9 +4631,76 @@ export namespace Prisma {
     id?: StringWithAggregatesFilter<"Note"> | string
     title?: StringWithAggregatesFilter<"Note"> | string
     content?: StringWithAggregatesFilter<"Note"> | string
+    tags?: StringNullableListFilter<"Note">
+    isPinned?: BoolWithAggregatesFilter<"Note"> | boolean
     userId?: StringWithAggregatesFilter<"Note"> | string
     createdAt?: DateTimeWithAggregatesFilter<"Note"> | Date | string
     updatedAt?: DateTimeNullableWithAggregatesFilter<"Note"> | Date | string | null
+  }
+
+  export type NoteCheckpointWhereInput = {
+    AND?: NoteCheckpointWhereInput | NoteCheckpointWhereInput[]
+    OR?: NoteCheckpointWhereInput[]
+    NOT?: NoteCheckpointWhereInput | NoteCheckpointWhereInput[]
+    id?: StringFilter<"NoteCheckpoint"> | string
+    title?: StringFilter<"NoteCheckpoint"> | string
+    content?: StringFilter<"NoteCheckpoint"> | string
+    tags?: StringNullableListFilter<"NoteCheckpoint">
+    label?: StringFilter<"NoteCheckpoint"> | string
+    noteId?: StringFilter<"NoteCheckpoint"> | string
+    createdAt?: DateTimeFilter<"NoteCheckpoint"> | Date | string
+    note?: XOR<NoteScalarRelationFilter, NoteWhereInput>
+  }
+
+  export type NoteCheckpointOrderByWithRelationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    tags?: SortOrder
+    label?: SortOrder
+    noteId?: SortOrder
+    createdAt?: SortOrder
+    note?: NoteOrderByWithRelationInput
+  }
+
+  export type NoteCheckpointWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NoteCheckpointWhereInput | NoteCheckpointWhereInput[]
+    OR?: NoteCheckpointWhereInput[]
+    NOT?: NoteCheckpointWhereInput | NoteCheckpointWhereInput[]
+    title?: StringFilter<"NoteCheckpoint"> | string
+    content?: StringFilter<"NoteCheckpoint"> | string
+    tags?: StringNullableListFilter<"NoteCheckpoint">
+    label?: StringFilter<"NoteCheckpoint"> | string
+    noteId?: StringFilter<"NoteCheckpoint"> | string
+    createdAt?: DateTimeFilter<"NoteCheckpoint"> | Date | string
+    note?: XOR<NoteScalarRelationFilter, NoteWhereInput>
+  }, "id">
+
+  export type NoteCheckpointOrderByWithAggregationInput = {
+    id?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    tags?: SortOrder
+    label?: SortOrder
+    noteId?: SortOrder
+    createdAt?: SortOrder
+    _count?: NoteCheckpointCountOrderByAggregateInput
+    _max?: NoteCheckpointMaxOrderByAggregateInput
+    _min?: NoteCheckpointMinOrderByAggregateInput
+  }
+
+  export type NoteCheckpointScalarWhereWithAggregatesInput = {
+    AND?: NoteCheckpointScalarWhereWithAggregatesInput | NoteCheckpointScalarWhereWithAggregatesInput[]
+    OR?: NoteCheckpointScalarWhereWithAggregatesInput[]
+    NOT?: NoteCheckpointScalarWhereWithAggregatesInput | NoteCheckpointScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"NoteCheckpoint"> | string
+    title?: StringWithAggregatesFilter<"NoteCheckpoint"> | string
+    content?: StringWithAggregatesFilter<"NoteCheckpoint"> | string
+    tags?: StringNullableListFilter<"NoteCheckpoint">
+    label?: StringWithAggregatesFilter<"NoteCheckpoint"> | string
+    noteId?: StringWithAggregatesFilter<"NoteCheckpoint"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"NoteCheckpoint"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -3413,42 +4767,56 @@ export namespace Prisma {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string | null
     user: UserCreateNestedOneWithoutNotesInput
+    checkpoints?: NoteCheckpointCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUncheckedCreateInput = {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string | null
+    checkpoints?: NoteCheckpointUncheckedCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user?: UserUpdateOneRequiredWithoutNotesNestedInput
+    checkpoints?: NoteCheckpointUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkpoints?: NoteCheckpointUncheckedUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteCreateManyInput = {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     userId: string
     createdAt?: Date | string
     updatedAt?: Date | string | null
@@ -3458,6 +4826,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -3466,9 +4836,80 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     userId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NoteCheckpointCreateInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    createdAt?: Date | string
+    note: NoteCreateNestedOneWithoutCheckpointsInput
+  }
+
+  export type NoteCheckpointUncheckedCreateInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    noteId: string
+    createdAt?: Date | string
+  }
+
+  export type NoteCheckpointUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    note?: NoteUpdateOneRequiredWithoutCheckpointsNestedInput
+  }
+
+  export type NoteCheckpointUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteCheckpointCreateManyInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    noteId: string
+    createdAt?: Date | string
+  }
+
+  export type NoteCheckpointUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteCheckpointUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    noteId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -3563,6 +5004,19 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type StringNullableListFilter<$PrismaModel = never> = {
+    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    has?: string | StringFieldRefInput<$PrismaModel> | null
+    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
+    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
+    isEmpty?: boolean
+  }
+
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -3579,15 +5033,27 @@ export namespace Prisma {
     isNot?: UserWhereInput
   }
 
+  export type NoteCheckpointListRelationFilter = {
+    every?: NoteCheckpointWhereInput
+    some?: NoteCheckpointWhereInput
+    none?: NoteCheckpointWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type NoteCheckpointOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type NoteCountOrderByAggregateInput = {
     id?: SortOrder
     title?: SortOrder
     content?: SortOrder
+    tags?: SortOrder
+    isPinned?: SortOrder
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -3597,6 +5063,7 @@ export namespace Prisma {
     id?: SortOrder
     title?: SortOrder
     content?: SortOrder
+    isPinned?: SortOrder
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -3606,9 +5073,18 @@ export namespace Prisma {
     id?: SortOrder
     title?: SortOrder
     content?: SortOrder
+    isPinned?: SortOrder
     userId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -3623,6 +5099,39 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NoteScalarRelationFilter = {
+    is?: NoteWhereInput
+    isNot?: NoteWhereInput
+  }
+
+  export type NoteCheckpointCountOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    tags?: SortOrder
+    label?: SortOrder
+    noteId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NoteCheckpointMaxOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    label?: SortOrder
+    noteId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NoteCheckpointMinOrderByAggregateInput = {
+    id?: SortOrder
+    title?: SortOrder
+    content?: SortOrder
+    label?: SortOrder
+    noteId?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type NoteCreateNestedManyWithoutUserInput = {
@@ -3675,10 +5184,37 @@ export namespace Prisma {
     deleteMany?: NoteScalarWhereInput | NoteScalarWhereInput[]
   }
 
+  export type NoteCreatetagsInput = {
+    set: string[]
+  }
+
   export type UserCreateNestedOneWithoutNotesInput = {
     create?: XOR<UserCreateWithoutNotesInput, UserUncheckedCreateWithoutNotesInput>
     connectOrCreate?: UserCreateOrConnectWithoutNotesInput
     connect?: UserWhereUniqueInput
+  }
+
+  export type NoteCheckpointCreateNestedManyWithoutNoteInput = {
+    create?: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput> | NoteCheckpointCreateWithoutNoteInput[] | NoteCheckpointUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteCheckpointCreateOrConnectWithoutNoteInput | NoteCheckpointCreateOrConnectWithoutNoteInput[]
+    createMany?: NoteCheckpointCreateManyNoteInputEnvelope
+    connect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+  }
+
+  export type NoteCheckpointUncheckedCreateNestedManyWithoutNoteInput = {
+    create?: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput> | NoteCheckpointCreateWithoutNoteInput[] | NoteCheckpointUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteCheckpointCreateOrConnectWithoutNoteInput | NoteCheckpointCreateOrConnectWithoutNoteInput[]
+    createMany?: NoteCheckpointCreateManyNoteInputEnvelope
+    connect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+  }
+
+  export type NoteUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -3691,6 +5227,57 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutNotesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutNotesInput, UserUpdateWithoutNotesInput>, UserUncheckedUpdateWithoutNotesInput>
+  }
+
+  export type NoteCheckpointUpdateManyWithoutNoteNestedInput = {
+    create?: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput> | NoteCheckpointCreateWithoutNoteInput[] | NoteCheckpointUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteCheckpointCreateOrConnectWithoutNoteInput | NoteCheckpointCreateOrConnectWithoutNoteInput[]
+    upsert?: NoteCheckpointUpsertWithWhereUniqueWithoutNoteInput | NoteCheckpointUpsertWithWhereUniqueWithoutNoteInput[]
+    createMany?: NoteCheckpointCreateManyNoteInputEnvelope
+    set?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    disconnect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    delete?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    connect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    update?: NoteCheckpointUpdateWithWhereUniqueWithoutNoteInput | NoteCheckpointUpdateWithWhereUniqueWithoutNoteInput[]
+    updateMany?: NoteCheckpointUpdateManyWithWhereWithoutNoteInput | NoteCheckpointUpdateManyWithWhereWithoutNoteInput[]
+    deleteMany?: NoteCheckpointScalarWhereInput | NoteCheckpointScalarWhereInput[]
+  }
+
+  export type NoteCheckpointUncheckedUpdateManyWithoutNoteNestedInput = {
+    create?: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput> | NoteCheckpointCreateWithoutNoteInput[] | NoteCheckpointUncheckedCreateWithoutNoteInput[]
+    connectOrCreate?: NoteCheckpointCreateOrConnectWithoutNoteInput | NoteCheckpointCreateOrConnectWithoutNoteInput[]
+    upsert?: NoteCheckpointUpsertWithWhereUniqueWithoutNoteInput | NoteCheckpointUpsertWithWhereUniqueWithoutNoteInput[]
+    createMany?: NoteCheckpointCreateManyNoteInputEnvelope
+    set?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    disconnect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    delete?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    connect?: NoteCheckpointWhereUniqueInput | NoteCheckpointWhereUniqueInput[]
+    update?: NoteCheckpointUpdateWithWhereUniqueWithoutNoteInput | NoteCheckpointUpdateWithWhereUniqueWithoutNoteInput[]
+    updateMany?: NoteCheckpointUpdateManyWithWhereWithoutNoteInput | NoteCheckpointUpdateManyWithWhereWithoutNoteInput[]
+    deleteMany?: NoteCheckpointScalarWhereInput | NoteCheckpointScalarWhereInput[]
+  }
+
+  export type NoteCheckpointCreatetagsInput = {
+    set: string[]
+  }
+
+  export type NoteCreateNestedOneWithoutCheckpointsInput = {
+    create?: XOR<NoteCreateWithoutCheckpointsInput, NoteUncheckedCreateWithoutCheckpointsInput>
+    connectOrCreate?: NoteCreateOrConnectWithoutCheckpointsInput
+    connect?: NoteWhereUniqueInput
+  }
+
+  export type NoteCheckpointUpdatetagsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type NoteUpdateOneRequiredWithoutCheckpointsNestedInput = {
+    create?: XOR<NoteCreateWithoutCheckpointsInput, NoteUncheckedCreateWithoutCheckpointsInput>
+    connectOrCreate?: NoteCreateOrConnectWithoutCheckpointsInput
+    upsert?: NoteUpsertWithoutCheckpointsInput
+    connect?: NoteWhereUniqueInput
+    update?: XOR<XOR<NoteUpdateToOneWithWhereWithoutCheckpointsInput, NoteUpdateWithoutCheckpointsInput>, NoteUncheckedUpdateWithoutCheckpointsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -3760,6 +5347,11 @@ export namespace Prisma {
     _max?: NestedDateTimeFilter<$PrismaModel>
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -3769,6 +5361,14 @@ export namespace Prisma {
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -3800,16 +5400,22 @@ export namespace Prisma {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string | null
+    checkpoints?: NoteCheckpointCreateNestedManyWithoutNoteInput
   }
 
   export type NoteUncheckedCreateWithoutUserInput = {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string | null
+    checkpoints?: NoteCheckpointUncheckedCreateNestedManyWithoutNoteInput
   }
 
   export type NoteCreateOrConnectWithoutUserInput = {
@@ -3845,6 +5451,8 @@ export namespace Prisma {
     id?: StringFilter<"Note"> | string
     title?: StringFilter<"Note"> | string
     content?: StringFilter<"Note"> | string
+    tags?: StringNullableListFilter<"Note">
+    isPinned?: BoolFilter<"Note"> | boolean
     userId?: StringFilter<"Note"> | string
     createdAt?: DateTimeFilter<"Note"> | Date | string
     updatedAt?: DateTimeNullableFilter<"Note"> | Date | string | null
@@ -3869,6 +5477,34 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutNotesInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutNotesInput, UserUncheckedCreateWithoutNotesInput>
+  }
+
+  export type NoteCheckpointCreateWithoutNoteInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    createdAt?: Date | string
+  }
+
+  export type NoteCheckpointUncheckedCreateWithoutNoteInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    createdAt?: Date | string
+  }
+
+  export type NoteCheckpointCreateOrConnectWithoutNoteInput = {
+    where: NoteCheckpointWhereUniqueInput
+    create: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput>
+  }
+
+  export type NoteCheckpointCreateManyNoteInputEnvelope = {
+    data: NoteCheckpointCreateManyNoteInput | NoteCheckpointCreateManyNoteInput[]
+    skipDuplicates?: boolean
   }
 
   export type UserUpsertWithoutNotesInput = {
@@ -3898,10 +5534,101 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type NoteCheckpointUpsertWithWhereUniqueWithoutNoteInput = {
+    where: NoteCheckpointWhereUniqueInput
+    update: XOR<NoteCheckpointUpdateWithoutNoteInput, NoteCheckpointUncheckedUpdateWithoutNoteInput>
+    create: XOR<NoteCheckpointCreateWithoutNoteInput, NoteCheckpointUncheckedCreateWithoutNoteInput>
+  }
+
+  export type NoteCheckpointUpdateWithWhereUniqueWithoutNoteInput = {
+    where: NoteCheckpointWhereUniqueInput
+    data: XOR<NoteCheckpointUpdateWithoutNoteInput, NoteCheckpointUncheckedUpdateWithoutNoteInput>
+  }
+
+  export type NoteCheckpointUpdateManyWithWhereWithoutNoteInput = {
+    where: NoteCheckpointScalarWhereInput
+    data: XOR<NoteCheckpointUpdateManyMutationInput, NoteCheckpointUncheckedUpdateManyWithoutNoteInput>
+  }
+
+  export type NoteCheckpointScalarWhereInput = {
+    AND?: NoteCheckpointScalarWhereInput | NoteCheckpointScalarWhereInput[]
+    OR?: NoteCheckpointScalarWhereInput[]
+    NOT?: NoteCheckpointScalarWhereInput | NoteCheckpointScalarWhereInput[]
+    id?: StringFilter<"NoteCheckpoint"> | string
+    title?: StringFilter<"NoteCheckpoint"> | string
+    content?: StringFilter<"NoteCheckpoint"> | string
+    tags?: StringNullableListFilter<"NoteCheckpoint">
+    label?: StringFilter<"NoteCheckpoint"> | string
+    noteId?: StringFilter<"NoteCheckpoint"> | string
+    createdAt?: DateTimeFilter<"NoteCheckpoint"> | Date | string
+  }
+
+  export type NoteCreateWithoutCheckpointsInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutNotesInput
+  }
+
+  export type NoteUncheckedCreateWithoutCheckpointsInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
+    userId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string | null
+  }
+
+  export type NoteCreateOrConnectWithoutCheckpointsInput = {
+    where: NoteWhereUniqueInput
+    create: XOR<NoteCreateWithoutCheckpointsInput, NoteUncheckedCreateWithoutCheckpointsInput>
+  }
+
+  export type NoteUpsertWithoutCheckpointsInput = {
+    update: XOR<NoteUpdateWithoutCheckpointsInput, NoteUncheckedUpdateWithoutCheckpointsInput>
+    create: XOR<NoteCreateWithoutCheckpointsInput, NoteUncheckedCreateWithoutCheckpointsInput>
+    where?: NoteWhereInput
+  }
+
+  export type NoteUpdateToOneWithWhereWithoutCheckpointsInput = {
+    where?: NoteWhereInput
+    data: XOR<NoteUpdateWithoutCheckpointsInput, NoteUncheckedUpdateWithoutCheckpointsInput>
+  }
+
+  export type NoteUpdateWithoutCheckpointsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutNotesNestedInput
+  }
+
+  export type NoteUncheckedUpdateWithoutCheckpointsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
+    userId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
   export type NoteCreateManyUserInput = {
     id?: string
     title: string
     content: string
+    tags?: NoteCreatetagsInput | string[]
+    isPinned?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string | null
   }
@@ -3910,24 +5637,68 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkpoints?: NoteCheckpointUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkpoints?: NoteCheckpointUncheckedUpdateManyWithoutNoteNestedInput
   }
 
   export type NoteUncheckedUpdateManyWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     title?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteUpdatetagsInput | string[]
+    isPinned?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type NoteCheckpointCreateManyNoteInput = {
+    id?: string
+    title: string
+    content: string
+    tags?: NoteCheckpointCreatetagsInput | string[]
+    label?: string
+    createdAt?: Date | string
+  }
+
+  export type NoteCheckpointUpdateWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteCheckpointUncheckedUpdateWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NoteCheckpointUncheckedUpdateManyWithoutNoteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    tags?: NoteCheckpointUpdatetagsInput | string[]
+    label?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

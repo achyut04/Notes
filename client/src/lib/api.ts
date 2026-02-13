@@ -36,9 +36,30 @@ export interface Note {
   id: string;
   title: string;
   content: string;
+  tags: string[];
+  isPinned: boolean;
   createdAt: string;
   updatedAt: string;
   userId: string;
+}
+
+export interface ChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface ChatResponse {
+  reply: string;
+}
+
+export interface NoteCheckpoint {
+  id: string;
+  title: string;
+  content: string;
+  tags: string[];
+  label: string;
+  noteId: string;
+  createdAt: string;
 }
 
 export interface AuthResponse {
@@ -88,6 +109,40 @@ export const notesAPI = {
 
   summarize: async (id: string): Promise<SummaryResponse> => {
     const response = await api.post(`/summarize/${id}`);
+    return response.data;
+  },
+
+  generateTags: async (id: string): Promise<Note> => {
+    const response = await api.post(`/notes/${id}/generate-tags`);
+    return response.data;
+  },
+
+  getCheckpoints: async (id: string): Promise<NoteCheckpoint[]> => {
+    const response = await api.get(`/notes/${id}/checkpoints`);
+    return response.data;
+  },
+
+  createCheckpoint: async (id: string, label?: string): Promise<NoteCheckpoint> => {
+    const response = await api.post(`/notes/${id}/checkpoints`, { label });
+    return response.data;
+  },
+
+  restoreCheckpoint: async (noteId: string, checkpointId: string): Promise<Note> => {
+    const response = await api.post(`/notes/${noteId}/checkpoints/${checkpointId}/restore`);
+    return response.data;
+  },
+
+  deleteCheckpoint: async (noteId: string, checkpointId: string): Promise<void> => {
+    await api.delete(`/notes/${noteId}/checkpoints/${checkpointId}`);
+  },
+
+  togglePin: async (id: string): Promise<Note> => {
+    const response = await api.patch(`/notes/${id}/pin`);
+    return response.data;
+  },
+
+  chat: async (id: string, message: string, history: ChatMessage[]): Promise<ChatResponse> => {
+    const response = await api.post(`/notes/${id}/chat`, { message, history });
     return response.data;
   },
 };
